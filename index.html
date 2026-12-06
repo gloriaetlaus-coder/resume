@@ -29,7 +29,7 @@ header p { font-size: 14px; color: #5a6b70; }
 .shell.viewing .list { flex: 0 0 420px; max-width: none; margin: 0; }
 .shell.viewing .list { padding-top: 16px; padding-bottom: 20px; }
 .shell.viewing header { margin-bottom: 12px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; }
-.shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; }
+.shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; cursor: pointer; }
 .shell.viewing .item { flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px; margin-bottom: 10px; }
 .shell.viewing .chip { margin-bottom: 0; margin-right: 8px; vertical-align: middle; }
 .shell.viewing .item h2 { display: inline; vertical-align: middle; }
@@ -139,6 +139,14 @@ header p { font-size: 14px; color: #5a6b70; }
   document.querySelectorAll('[data-view]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       if (window.innerWidth >= 900) { ev.preventDefault(); openDoc(a.getAttribute('data-view')); }
+    });
+  });
+  document.querySelectorAll('.item').forEach(function (el) {
+    el.addEventListener('click', function (ev) {
+      if (!shell.classList.contains('viewing')) return;
+      if (el.classList.contains('active')) return;
+      if (ev.target.closest('a')) return;
+      openDoc(el.getAttribute('data-doc'));
     });
   });
   closeBtn.addEventListener('click', closeDoc);
