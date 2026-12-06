@@ -48,7 +48,16 @@ header p { font-size: 14px; color: #5a6b70; }
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header><h1>黄文艳</h1><p>两份简历，加一份求职作战手册</p></header>
+<header><h1>黄文艳</h1><p>三份简历，加一份求职作战手册</p></header>
+<div class="item" data-doc="main">
+<div class="item-main">
+<span class="chip">主投版</span>
+<h2>中文简历 · 主投版</h2>
+<p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
+<p class="desc">最近两周投递在用的版本。</p>
+</div>
+<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" target="_blank" rel="noopener">横版预览图</a></div>
+</div>
 <div class="item" data-doc="general">
 <div class="item-main">
 <span class="chip">通用版</span>
@@ -91,6 +100,7 @@ header p { font-size: 14px; color: #5a6b70; }
 <script>
 (function () {
   var docs = {
+    main: { url: './main/', title: '中文简历 · 主投版', pdf: './main/resume-main.pdf' },
     general: { url: './general/', title: '中文简历 · 通用版', pdf: './general/resume-general.pdf' },
     'tech-ops': { url: './tech-ops/', title: '科技行业定向版', pdf: './tech-ops/resume-tech-ops.pdf' },
     playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf' }
