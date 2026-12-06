@@ -5,56 +5,114 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f4f7f9; color: #1e2a32; }
-.wrap { max-width: 960px; margin: 0 auto; padding: 48px 20px 64px; }
+.shell { display: flex; min-height: 100vh; }
+.list { flex: 0 0 420px; padding: 48px 24px 64px; }
 header { text-align: center; margin-bottom: 36px; }
 header h1 { font-size: 32px; letter-spacing: 2px; }
 header p { margin-top: 10px; font-size: 15px; color: #5a6b70; }
-.item { background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 24px 26px; display: flex; align-items: center; gap: 24px; margin-bottom: 16px; }
-.item-main { flex: 1; min-width: 0; }
+.item { background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 22px 24px; margin-bottom: 16px; }
+.item.active { border-color: #0284C7; box-shadow: 0 0 0 1px #0284C7; }
 .chip { display: inline-block; background: #0284C7; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 10px; }
 .item h2 { font-size: 21px; margin-bottom: 6px; }
 .tags { font-size: 13px; color: #0284C7; font-weight: 700; margin-bottom: 8px; }
 .desc { font-size: 14px; line-height: 1.7; color: #3f514d; }
-.item-actions { display: flex; gap: 10px; flex: none; }
+.item-actions { display: flex; gap: 10px; margin-top: 14px; }
 .item-actions a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 11px 18px; border-radius: 8px; white-space: nowrap; }
 .primary { background: #0284C7; color: #fff; }
 .ghost { border: 1.5px solid #0284C7; color: #0284C7; }
-footer { text-align: center; margin-top: 32px; font-size: 13px; color: #8a9a9e; }
-@media (max-width: 640px) {
-  .item { flex-direction: column; align-items: stretch; gap: 16px; }
-  .item-actions { flex-direction: column; }
-  .item-actions a { text-align: center; }
+.list footer { text-align: center; margin-top: 32px; font-size: 13px; color: #8a9a9e; }
+.viewer { flex: 1; min-width: 0; display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; border-left: 1px solid #dde1e3; background: #e8ecef; }
+.viewer-bar { display: flex; align-items: center; gap: 12px; background: #fff; border-bottom: 1px solid #dde1e3; padding: 10px 16px; font-size: 14px; flex: none; }
+.viewer-bar .title { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewer-bar a { color: #0369A1; text-decoration: none; font-weight: 700; white-space: nowrap; }
+.viewer-bar button { border: 1.5px solid #dde1e3; background: #fff; color: #5a6b70; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; display: none; }
+.viewer-empty { flex: 1; display: flex; align-items: center; justify-content: center; color: #8a9a9e; font-size: 15px; line-height: 1.9; text-align: center; padding: 20px; }
+@media (max-width: 899px) {
+  .shell { display: block; }
+  .list { padding: 40px 20px 56px; }
+  .viewer { display: none; }
 }
 </style></head><body>
-<div class="wrap">
+<div class="shell">
+<div class="list">
 <header><h1>黄文艳</h1><p>两份简历，加一份求职作战手册</p></header>
-<div class="item">
-<div class="item-main">
+<div class="item" data-doc="general">
 <span class="chip">通用版</span>
 <h2>中文简历 · 通用版</h2>
 <p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
 <p class="desc">中文简历通用版，A4 两页，带证件照，适合大多数岗位投递。</p>
+<div class="item-actions"><a class="primary" href="./general/" data-view="general">查看在线版</a><a class="ghost" href="./general/resume-general.pdf">下载 PDF</a></div>
 </div>
-<div class="item-actions"><a class="primary" href="./general/">查看在线版</a><a class="ghost" href="./general/resume-general.pdf">下载 PDF</a></div>
-</div>
-<div class="item">
-<div class="item-main">
+<div class="item" data-doc="tech-ops">
 <span class="chip">定向版</span>
 <h2>科技行业定向版</h2>
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">面向科技、半导体、AI 行业的客户项目管理方向，含 2026 独立实践与星衡 CRM Demo。</p>
+<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
 </div>
-<div class="item-actions"><a class="primary" href="./tech-ops/">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
-</div>
-<div class="item">
-<div class="item-main">
+<div class="item" data-doc="playbook">
 <span class="chip">求职手册</span>
 <h2>Creator Partnerships 求职作战手册</h2>
 <p class="tags">岗位拆解 · 能力对标 · 补齐路线</p>
 <p class="desc">Creator Partnerships 岗位拆解，25-45k·15薪，从 0 搭建全球创作者矩阵的能力对标与补齐路线，共 11 页。</p>
-</div>
-<div class="item-actions"><a class="primary" href="./playbook/">查看在线版</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
+<div class="item-actions"><a class="primary" href="./playbook/" data-view="playbook">查看在线版</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
 </div>
 <footer>在线版与 PDF 版内容一致</footer>
 </div>
+<div class="viewer" id="viewer">
+<div class="viewer-bar">
+<span class="title" id="viewerTitle">未打开文件</span>
+<a id="openFull" href="#" target="_blank" rel="noopener" style="display:none">在新页面打开</a>
+<a id="dlPdf" href="#" style="display:none">下载 PDF</a>
+<button id="viewerClose" type="button" style="display:none">关闭</button>
+</div>
+<div class="viewer-empty" id="viewerEmpty">点击左侧的“查看在线版”，<br>文件会在这里打开，不用跳走。</div>
+<iframe id="viewerFrame" title="文件预览"></iframe>
+</div>
+</div>
+<script>
+(function () {
+  var docs = {
+    general: { url: './general/', title: '中文简历 · 通用版', pdf: './general/resume-general.pdf' },
+    'tech-ops': { url: './tech-ops/', title: '科技行业定向版', pdf: './tech-ops/resume-tech-ops.pdf' },
+    playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf' }
+  };
+  var frame = document.getElementById('viewerFrame');
+  var empty = document.getElementById('viewerEmpty');
+  var title = document.getElementById('viewerTitle');
+  var openFull = document.getElementById('openFull');
+  var dlPdf = document.getElementById('dlPdf');
+  var closeBtn = document.getElementById('viewerClose');
+  function openDoc(key) {
+    var d = docs[key]; if (!d) return;
+    frame.src = d.url;
+    frame.style.display = 'block';
+    empty.style.display = 'none';
+    title.textContent = d.title;
+    openFull.href = d.url; openFull.style.display = '';
+    dlPdf.href = d.pdf; dlPdf.style.display = '';
+    closeBtn.style.display = '';
+    document.querySelectorAll('.item').forEach(function (el) { el.classList.toggle('active', el.getAttribute('data-doc') === key); });
+    if (history.replaceState) history.replaceState(null, '', '#view=' + key);
+  }
+  function closeDoc() {
+    frame.removeAttribute('src');
+    frame.style.display = 'none';
+    empty.style.display = '';
+    title.textContent = '未打开文件';
+    openFull.style.display = 'none'; dlPdf.style.display = 'none'; closeBtn.style.display = 'none';
+    document.querySelectorAll('.item').forEach(function (el) { el.classList.remove('active'); });
+    if (history.replaceState) history.replaceState(null, '', location.pathname);
+  }
+  document.querySelectorAll('[data-view]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      if (window.innerWidth >= 900) { ev.preventDefault(); openDoc(a.getAttribute('data-view')); }
+    });
+  });
+  closeBtn.addEventListener('click', closeDoc);
+  var m = location.hash.match(/view=(general|tech-ops|playbook)/);
+  if (m && window.innerWidth >= 900) openDoc(m[1]);
+})();
+</script>
 </body></html>
