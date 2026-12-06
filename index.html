@@ -9,8 +9,9 @@ body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-s
 header { text-align: center; margin-bottom: 36px; }
 header h1 { font-size: 32px; letter-spacing: 2px; }
 header p { margin-top: 10px; font-size: 15px; color: #5a6b70; }
-.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-@media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .cards { grid-template-columns: 1fr; } }
 .card { background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 28px 24px; display: flex; flex-direction: column; }
 .chip { display: inline-block; background: #0284C7; color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 14px; }
 .card h2 { font-size: 21px; margin-bottom: 8px; }
@@ -23,7 +24,7 @@ header p { margin-top: 10px; font-size: 15px; color: #5a6b70; }
 footer { text-align: center; margin-top: 32px; font-size: 13px; color: #8a9a9e; }
 </style></head><body>
 <div class="wrap">
-<header><h1>黄文艳</h1><p>简历 · 两个版本，按投递方向选择</p></header>
+<header><h1>黄文艳</h1><p>两份简历，加一份求职作战手册</p></header>
 <div class="cards">
 <div class="card">
 <span class="chip">通用版</span>
@@ -38,6 +39,12 @@ footer { text-align: center; margin-top: 32px; font-size: 13px; color: #8a9a9e; 
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">面向科技、半导体、AI 行业的客户项目管理方向，含 2026 独立实践与星衡 CRM Demo。</p>
 <div class="btns"><a class="primary" href="./tech-ops/">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
+<div class="card">
+<span class="chip">求职手册</span>
+<h2>Creator Partnerships 求职作战手册</h2>
+<p class="tags">岗位拆解 · 能力对标 · 补齐路线</p>
+<p class="desc">Creator Partnerships 岗位拆解，25-45k·15薪，从 0 搭建全球创作者矩阵的能力对标与补齐路线，共 11 页。</p>
+<div class="btns"><a class="primary" href="./playbook/creator-partnerships-playbook.pdf">打开 PDF</a></div>
 </div>
 </div>
 <footer>在线版与 PDF 版内容一致</footer>
