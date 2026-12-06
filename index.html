@@ -37,8 +37,10 @@ header p { font-size: 14px; color: #5a6b70; }
 .shell.viewing .item-actions a { padding: 8px 10px; }
 .shell.viewing .item-actions { margin-top: 12px; }
 .shell.viewing .viewer { display: flex; flex: 1; min-width: 0; flex-direction: column; position: sticky; top: 0; height: 100vh; border-left: 1px solid #dde1e3; background: #e8ecef; }
-.viewer-bar { display: flex; align-items: center; gap: 12px; background: #fff; border-bottom: 1px solid #dde1e3; padding: 10px 16px; font-size: 14px; flex: none; }
+.viewer-bar { background: #fff; border-bottom: 1px solid #dde1e3; padding: 10px 0; font-size: 14px; flex: none; }
+.viewer-bar-in { max-width: 800px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 12px; }
 .viewer-bar .title { flex: 1; min-width: 0; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.viewer-bar .chip { margin-bottom: 0; flex: none; }
 .viewer-bar a { color: var(--accent, #0369A1); text-decoration: none; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 5px 12px; border: 1.5px solid var(--accent, #0369A1); border-radius: 999px; }
 .viewer-bar button { border: 1.5px solid var(--accent, #0369A1); background: #fff; color: var(--accent, #0369A1); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; }
@@ -96,26 +98,28 @@ header p { font-size: 14px; color: #5a6b70; }
 </div>
 </div>
 <div class="viewer" id="viewer">
-<div class="viewer-bar">
+<div class="viewer-bar"><div class="viewer-bar-in">
+<span class="chip" id="viewerChip"></span>
 <span class="title" id="viewerTitle"></span>
 <a id="openFull" href="#" target="_blank" rel="noopener">在新页面打开</a>
 <a id="dlPdf" href="#">下载 PDF</a>
 <button id="viewerClose" type="button">关闭</button>
-</div>
+</div></div>
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
 </div>
 <script>
 (function () {
   var docs = {
-    main: { url: './main/', title: '中文简历 · 主投版', pdf: './main/resume-main.pdf', accent: '#176b5b' },
-    general: { url: './general/', title: '中文简历 · 修改版', pdf: './general/resume-general.pdf', accent: '#176b5b' },
-    'tech-ops': { url: './tech-ops/', title: '科技行业定向版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#0284C7' },
-    playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' }
+    main: { url: './main/', title: '中文简历 · 主投版', pdf: './main/resume-main.pdf', accent: '#176b5b', chip: '主投版' },
+    general: { url: './general/', title: '中文简历 · 修改版', pdf: './general/resume-general.pdf', accent: '#176b5b', chip: '修改版' },
+    'tech-ops': { url: './tech-ops/', title: '科技行业定向版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#0284C7', chip: '定向版' },
+    playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F', chip: '求职手册' }
   };
   var shell = document.getElementById('shell');
   var frame = document.getElementById('viewerFrame');
   var title = document.getElementById('viewerTitle');
+  var chip = document.getElementById('viewerChip');
   var openFull = document.getElementById('openFull');
   var dlPdf = document.getElementById('dlPdf');
   var closeBtn = document.getElementById('viewerClose');
@@ -123,6 +127,7 @@ header p { font-size: 14px; color: #5a6b70; }
     var d = docs[key]; if (!d) return;
     frame.src = d.url;
     title.textContent = d.title;
+    chip.textContent = d.chip;
     openFull.href = d.url;
     dlPdf.href = d.pdf;
     shell.classList.add('viewing');
