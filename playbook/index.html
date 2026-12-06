@@ -5,55 +5,56 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #ffffff; color: #1e2a32; font-size: 15px; line-height: 1.75; }
-.site-nav { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; background: #0284C7; color: #fff; padding: 10px 16px; font-size: 14px; }
+.site-nav { position: sticky; top: 0; z-index: 50; display: flex; justify-content: space-between; align-items: center; background: #C97B3F; color: #fff; padding: 10px 16px; font-size: 14px; }
 .site-nav a { color: #fff; text-decoration: none; font-weight: 700; }
 @media print { .site-nav { display: none !important; } }
 .wrap { max-width: 860px; margin: 0 auto; padding: 36px 20px 64px; }
-.kicker { font-size: 13px; font-weight: 700; color: #0284C7; letter-spacing: 2px; }
+.kicker { font-size: 13px; font-weight: 700; color: #C97B3F; letter-spacing: 2px; }
 h1 { font-size: 28px; line-height: 1.35; margin: 8px 0 6px; }
-.subtitle { font-size: 17px; font-weight: 700; color: #0369A1; margin-bottom: 16px; }
+.subtitle { font-size: 17px; font-weight: 700; color: #14171E; margin-bottom: 16px; }
 .lede { font-size: 15px; color: #3f514d; }
 .lede + .lede { margin-top: 10px; }
 .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 24px 0; }
 .fact { background: #f4f7f9; border: 1px solid #dde1e3; border-radius: 8px; padding: 12px 14px; }
 .fact .k { font-size: 12px; color: #5a6b70; }
-.fact .v { font-size: 15px; font-weight: 700; margin-top: 2px; }
+.fact .v { font-size: 15px; font-weight: 700; margin-top: 2px; color: #2F6F5E; }
 .fact .v small { font-size: 12px; font-weight: 400; color: #5a6b70; }
 @media (max-width: 640px) { .facts { grid-template-columns: 1fr 1fr; } }
-.callout { background: #eef6fb; border-left: 4px solid #0284C7; border-radius: 0 8px 8px 0; padding: 16px 18px; margin: 20px 0; }
-.callout h3 { font-size: 15px; color: #0369A1; margin-bottom: 6px; }
+.callout { background: #EEF2F1; border-left: 4px solid #2F6F5E; border-radius: 0 8px 8px 0; padding: 16px 18px; margin: 20px 0; }
+.callout h3 { font-size: 15px; color: #2F6F5E; margin-bottom: 6px; }
 .callout p { font-size: 14px; color: #334642; }
 .callout p + p { margin-top: 8px; }
 .toc { background: #f4f7f9; border: 1px solid #dde1e3; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
 .toc h3 { font-size: 14px; margin-bottom: 8px; }
 .toc ol { margin-left: 20px; font-size: 14px; line-height: 2; }
-.toc a { color: #0369A1; text-decoration: none; }
+.toc a { color: #C97B3F; text-decoration: none; }
 section { margin-top: 36px; }
 h2 { font-size: 20px; margin-bottom: 12px; }
-.num { display: inline-block; background: #0284C7; color: #ffffff; font-size: 13px; font-weight: 700; padding: 2px 12px; border-radius: 999px; margin-right: 8px; vertical-align: 2px; }
+.num { display: inline-block; background: #fff; color: #C97B3F; border: 1.5px solid #C97B3F; font-size: 13px; font-weight: 700; padding: 1px 11px; border-radius: 6px; margin-right: 8px; vertical-align: 2px; }
 p { margin-bottom: 10px; }
 p strong { color: #1e2a32; }
 ul, ol { margin: 0 0 10px 22px; }
 li { margin-bottom: 6px; }
 .tbl { overflow-x: auto; margin: 12px 0 16px; }
+.cmp td:last-child { color: #2F6F5E; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.6; min-width: 560px; }
-th { background: #0369A1; color: #fff; text-align: left; padding: 9px 12px; font-size: 13px; }
+th { background: #E9E3D6; color: #14171E; text-align: left; padding: 9px 12px; font-size: 13px; }
 td { border-bottom: 1px solid #dde1e3; padding: 9px 12px; vertical-align: top; }
 tr:last-child td { border-bottom: none; }
 .pill { display: inline-block; font-size: 12px; font-weight: 700; padding: 1px 10px; border-radius: 999px; white-space: nowrap; }
-.pill.ok { background: #e6f4ea; color: #1b7a4d; }
+.pill.ok { background: #e6f4ea; color: #2F6F5E; }
 .pill.part { background: #fdf3e0; color: #8a6d1f; }
 .pill.gap { background: #fdecea; color: #b3261e; }
 .terms { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
 @media (max-width: 640px) { .terms { grid-template-columns: 1fr; } }
 .term { border: 1px solid #dde1e3; border-radius: 8px; padding: 16px 18px; }
-.term h3 { font-size: 16px; color: #0369A1; }
+.term h3 { font-size: 16px; color: #2F6F5E; }
 .term .en { font-size: 12px; color: #5a6b70; letter-spacing: 1px; margin: 2px 0 8px; }
 .term p { font-size: 14px; }
 .term .rel { font-size: 13px; color: #5a6b70; border-top: 1px dashed #dde1e3; padding-top: 8px; margin-top: 8px; }
 .steps { margin: 14px 0; }
 .step { display: flex; gap: 16px; margin-bottom: 16px; }
-.step .when { flex: none; width: 118px; font-weight: 700; color: #0369A1; font-size: 14px; padding-top: 2px; }
+.step .when { flex: none; width: 118px; font-weight: 700; color: #2F6F5E; font-size: 14px; padding-top: 2px; }
 .step .what { flex: 1; }
 .step .what h3 { font-size: 15px; margin-bottom: 4px; }
 .step .what p { font-size: 14px; }
@@ -64,14 +65,14 @@ tr:last-child td { border-bottom: none; }
 .cards4 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 14px 0; }
 @media (max-width: 640px) { .cards4 { grid-template-columns: 1fr; } }
 .mini-card { border: 1px solid #dde1e3; border-radius: 8px; padding: 16px 18px; }
-.mini-card h3 { font-size: 15px; color: #0369A1; margin-bottom: 6px; }
+.mini-card h3 { font-size: 15px; color: #2F6F5E; margin-bottom: 6px; }
 .mini-card p { font-size: 14px; }
 .phase { margin-bottom: 22px; }
-.phase h3 { font-size: 16px; color: #0369A1; margin-bottom: 6px; }
+.phase h3 { font-size: 16px; color: #2F6F5E; } margin-bottom: 6px; }
 .phase .out { font-size: 13px; color: #5a6b70; }
 .qa { margin-bottom: 22px; }
 .qa h3 { font-size: 16px; margin-bottom: 8px; }
-.qa .label { font-size: 13px; font-weight: 700; color: #0369A1; }
+.qa .label { font-size: 13px; font-weight: 700; color: #C97B3F; }
 .source { font-size: 12px; color: #8a9a9e; border-top: 1px solid #dde1e3; padding-top: 14px; margin-top: 36px; line-height: 1.7; }
 code { font-family: ui-monospace, monospace; font-size: 13px; background: #f4f7f9; padding: 1px 5px; border-radius: 4px; word-break: break-all; }
 </style><link rel="icon" type="image/png" href="../favicon.png">
@@ -115,7 +116,7 @@ code { font-family: ui-monospace, monospace; font-size: 13px; background: #f4f7f
 <section id="s01">
 <h2><span class="num">01</span>岗位真相：执行岗 vs 渠道负责人</h2>
 <p>同样叫“运营”，你过去 8 年做的和这个 JD 要做的，差异不在勤奋度，而在工作的对象、目标和交付物。</p>
-<div class="tbl"><table>
+<div class="tbl cmp"><table>
 <tr><th>维度</th><th>你熟悉的位置（媒介 / 代理侧）</th><th>这个 JD 要的位置（产品方 · 供给侧）</th></tr>
 <tr><td>服务对象</td><td>品牌客户（快消、酒店、海外地产）</td><td>自己的产品（AI / 设计 / 开发者工具）</td></tr>
 <tr><td>创作者角色</td><td>内容的曝光位，一次性投放</td><td>长期的销售渠道 / 分发节点</td></tr>
