@@ -54,6 +54,11 @@ header p { font-size: 14px; color: #5a6b70; }
   .item-actions { margin-top: 12px; }
   .item-actions a { text-align: center; }
 }
+.lightbox { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(18, 28, 26, .93); align-items: center; justify-content: center; padding: 10px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 20px); object-fit: contain; border-radius: 4px; box-shadow: 0 10px 48px rgba(0,0,0,.55); }
+.lightbox-title { position: fixed; top: 14px; left: 16px; z-index: 101; color: #fff; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.lightbox-close { position: fixed; top: 10px; right: 14px; z-index: 101; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1e2a32; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; }
 </style><link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head><body>
@@ -67,7 +72,7 @@ header p { font-size: 14px; color: #5a6b70; }
 <p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
 <p class="desc">最近两周投递在用的版本。</p>
 </div>
-<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" target="_blank" rel="noopener">横版预览图</a></div>
+<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 主投版">横版预览图</a></div>
 </div>
 <div class="item" data-doc="tech-ops">
 <div class="item-main">
@@ -76,7 +81,7 @@ header p { font-size: 14px; color: #5a6b70; }
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
 </div>
-<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" target="_blank" rel="noopener">横版预览图</a></div>
+<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版">横版预览图</a></div>
 </div>
 <div class="item" data-doc="playbook">
 <div class="item-main">
@@ -97,6 +102,11 @@ header p { font-size: 14px; color: #5a6b70; }
 </div></div>
 <iframe id="viewerFrame" title="文件预览"></iframe>
 </div>
+</div>
+<div class="lightbox" id="lightbox" aria-hidden="true">
+<span class="lightbox-title" id="lightboxTitle"></span>
+<button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">&times;</button>
+<img id="lightboxImg" src="" alt="横版预览图">
 </div>
 <script>
 (function () {
@@ -144,6 +154,31 @@ header p { font-size: 14px; color: #5a6b70; }
   closeBtn.addEventListener('click', closeDoc);
   var m = location.hash.match(/view=(main|tech-ops|playbook)/);
   if (m && window.innerWidth >= 900) openDoc(m[1]);
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightboxImg');
+  var lightboxTitle = document.getElementById('lightboxTitle');
+  function openLightbox(src, label) {
+    lightboxImg.src = src;
+    lightboxTitle.textContent = label;
+    lightbox.classList.add('open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.removeAttribute('src');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-preview]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      openLightbox(a.getAttribute('href'), a.getAttribute('data-preview'));
+    });
+  });
+  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', function (ev) { if (ev.target === lightbox) closeLightbox(); });
+  document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
 })();
 </script>
 </body></html>
