@@ -8,11 +8,12 @@ body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-s
 .shell { min-height: 100vh; }
 .list { max-width: 960px; margin: 0 auto; padding: 30px 20px 36px; }
 header { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-header h1 { font-size: 26px; letter-spacing: 2px; }
+header h1 { font-size: 39px; letter-spacing: 2px; }
 header p { font-size: 14px; color: #5a6b70; }
 .item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease; }
 .item[data-doc="main"] { --accent: #176b5b; }
 .item[data-doc="playbook"] { --accent: #C97B3F; }
+.item[data-doc="main"] { background: #e6f2ed; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .item-main { flex: 1; min-width: 0; }
 .chip { display: inline-block; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
@@ -28,7 +29,7 @@ header p { font-size: 14px; color: #5a6b70; }
 .shell.viewing { display: flex; }
 .shell.viewing .list { flex: 0 0 420px; max-width: none; margin: 0; }
 .shell.viewing .list { padding-top: 16px; padding-bottom: 20px; }
-.shell.viewing header { margin-bottom: 12px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; }
+.shell.viewing header { margin-bottom: 12px; filter: blur(3px); opacity: .5; transition: filter .3s ease, opacity .3s ease; cursor: pointer; }
 .shell.viewing .item:not(.active) { filter: blur(2px); opacity: .55; cursor: pointer; }
 .shell.viewing .item { flex-direction: column; align-items: stretch; gap: 0; padding: 14px 20px; margin-bottom: 10px; }
 .shell.viewing .chip { margin-bottom: 0; margin-right: 8px; vertical-align: middle; }
@@ -74,15 +75,6 @@ header p { font-size: 14px; color: #5a6b70; }
 </div>
 <div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版">横版预览图</a></div>
 </div>
-<div class="item" data-doc="main">
-<div class="item-main">
-<span class="chip">曾用版</span>
-<h2>中文简历 · 曾用版</h2>
-<p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
-<p class="desc">之前投递在用的版本。</p>
-</div>
-<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版">横版预览图</a></div>
-</div>
 <div class="item" data-doc="playbook">
 <div class="item-main">
 <span class="chip">求职手册</span>
@@ -91,6 +83,15 @@ header p { font-size: 14px; color: #5a6b70; }
 <p class="desc">岗位拆解，25-45k·15薪，共 11 页。</p>
 </div>
 <div class="item-actions"><a class="primary" href="./playbook/" data-view="playbook">查看在线版</a><a class="ghost" href="./playbook/creator-partnerships-playbook.pdf">下载 PDF</a></div>
+</div>
+<div class="item" data-doc="main">
+<div class="item-main">
+<span class="chip">曾用版</span>
+<h2>中文简历 · 曾用版</h2>
+<p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
+<p class="desc">之前投递在用的版本。</p>
+</div>
+<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版">横版预览图</a></div>
 </div>
 </div>
 <div class="viewer" id="viewer">
@@ -152,6 +153,7 @@ header p { font-size: 14px; color: #5a6b70; }
     });
   });
   closeBtn.addEventListener('click', closeDoc);
+  document.querySelector('header').addEventListener('click', function () { if (shell.classList.contains('viewing')) closeDoc(); });
   var m = location.hash.match(/view=(main|tech-ops|playbook)/);
   if (m && window.innerWidth >= 900) openDoc(m[1]);
   var lightbox = document.getElementById('lightbox');
