@@ -8,8 +8,7 @@ body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-s
 .shell { min-height: 100vh; }
 .list { max-width: 960px; margin: 0 auto; padding: 30px 20px 36px; }
 header { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-.brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #176b5b; color: #fff; font-size: 22px; flex: none; box-shadow: 0 4px 12px rgba(23, 107, 91, .35); }
-header h1 { font-size: 39px; letter-spacing: .5px; }
+header h1 { font-size: 39px; letter-spacing: .5px; background: #176b5b; color: #fff; padding: 10px 30px; border-radius: 999px; box-shadow: 0 4px 14px rgba(23, 107, 91, .3); }
 header p { font-size: 14px; color: #5a6b70; }
 .item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease, transform .3s ease, box-shadow .3s ease; }
 @keyframes card-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(-8px); } }
@@ -68,7 +67,7 @@ header p { font-size: 14px; color: #5a6b70; }
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header><span class="brand-badge">&#10022;</span><h1>Resume &amp; Manual</h1></header>
+<header><h1>Resume &amp; Manual</h1></header>
 <div class="item" data-doc="tech-ops">
 <div class="item-main">
 <span class="chip">通用版</span>
