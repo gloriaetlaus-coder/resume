@@ -16,13 +16,16 @@ header p { font-size: 14px; color: #5a6b70; }
 .item[data-doc="main"] { --accent: #176b5b; }
 .item[data-doc="playbook"] { --accent: #C97B3F; }
 .item[data-doc="main"] .chip { background: #d4e8dc; color: #176b5b; }
+.item[data-doc="main"] .tags { color: #5da88a; }
+.item[data-doc="main"] .primary { background: #d4e8dc; color: #176b5b; }
+.item[data-doc="main"] .ghost { border-color: #8fc7ab; color: #176b5b; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .item-main { flex: 1; min-width: 0; }
 .chip { display: inline-block; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: 8px; }
 .item h2 { font-size: 20px; margin-bottom: 4px; }
 .tags { font-size: 13px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
 .desc { font-size: 14px; line-height: 1.6; color: #3f514d; }
-.item-actions { display: flex; gap: 10px; flex: none; flex-wrap: nowrap; }
+.item-actions { display: flex; gap: 10px; flex: none; flex-wrap: nowrap; min-width: 320px; }
 .item-actions a { text-decoration: none; font-size: 14px; font-weight: 700; padding: 10px 14px; border-radius: 8px; white-space: nowrap; }
 .shell.viewing .item-actions a { flex: 1 1 0; text-align: center; }
 .primary { background: var(--accent); color: #fff; }
@@ -43,7 +46,7 @@ header p { font-size: 14px; color: #5a6b70; }
 .viewer-bar { background: #fff; border-bottom: 1px solid #dde1e3; padding: 10px 0; font-size: 14px; flex: none; }
 .viewer-bar-in { max-width: 800px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; gap: 12px; transform: translateX(-0.2cm); }
 .viewer-bar .title { flex: none; min-width: 0; max-width: 55%; background: var(--accent, #0369A1); color: #fff; font-weight: 700; padding: 5px 14px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#openFull { margin-left: auto; }
+#viewerHome { margin: 0 auto; }
 .viewer-bar a { color: var(--accent, #0369A1); text-decoration: none; font-weight: 700; white-space: nowrap; font-size: 13px; padding: 5px 12px; border: 1.5px solid var(--accent, #0369A1); border-radius: 999px; }
 .viewer-bar button { border: 1.5px solid var(--accent, #0369A1); background: #fff; color: var(--accent, #0369A1); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap; }
 .viewer iframe { flex: 1; border: 0; width: 100%; background: #fff; }
@@ -54,7 +57,7 @@ header p { font-size: 14px; color: #5a6b70; }
 }
 @media (max-width: 640px) {
   .item { flex-direction: column; align-items: stretch; gap: 0; }
-  .item-actions { margin-top: 12px; }
+  .item-actions { margin-top: 12px; min-width: 0; }
   .item-actions a { text-align: center; }
 }
 .lightbox { display: none; position: fixed; inset: 0; z-index: 100; background: rgba(18, 28, 26, .93); align-items: center; justify-content: center; padding: 10px; }
@@ -62,6 +65,7 @@ header p { font-size: 14px; color: #5a6b70; }
 .lightbox img { max-width: 100%; max-height: calc(100vh - 20px); object-fit: contain; border-radius: 4px; box-shadow: 0 10px 48px rgba(0,0,0,.55); }
 .lightbox-title { position: fixed; top: 14px; left: 16px; z-index: 101; color: #fff; font-size: 14px; font-weight: 700; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
 .lightbox-close { position: fixed; top: 10px; right: 14px; z-index: 101; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: #1e2a32; font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; }
+.lightbox-download { position: fixed; top: 60px; right: 14px; z-index: 101; width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.92); color: #1e2a32; font-size: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; text-decoration: none; }
 </style><link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head><body>
@@ -75,7 +79,7 @@ header p { font-size: 14px; color: #5a6b70; }
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
 </div>
-<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版">横版预览图</a></div>
+<div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" data-preview="中文简历 · 通用版" data-pdf="./tech-ops/resume-tech-ops.pdf">横版预览图</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a></div>
 </div>
 <div class="item" data-doc="playbook">
 <div class="item-main">
@@ -93,12 +97,13 @@ header p { font-size: 14px; color: #5a6b70; }
 <p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
 <p class="desc">之前投递在用的版本。</p>
 </div>
-<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版">横版预览图</a></div>
+<div class="item-actions"><a class="primary" href="./main/" data-view="main">查看在线版</a><a class="ghost" href="./main/resume-main-preview.png" data-preview="中文简历 · 曾用版" data-pdf="./main/resume-main.pdf">横版预览图</a><a class="ghost" href="./main/resume-main.pdf">下载 PDF</a></div>
 </div>
 </div>
 <div class="viewer" id="viewer">
 <div class="viewer-bar"><div class="viewer-bar-in">
 <span class="title" id="viewerTitle"></span>
+<button id="viewerHome" type="button">首页</button>
 <a id="openFull" href="#" target="_blank" rel="noopener">在新页面打开</a>
 <a id="dlPdf" href="#">下载 PDF</a>
 <button id="viewerClose" type="button">关闭</button>
@@ -109,6 +114,7 @@ header p { font-size: 14px; color: #5a6b70; }
 <div class="lightbox" id="lightbox" aria-hidden="true">
 <span class="lightbox-title" id="lightboxTitle"></span>
 <button class="lightbox-close" id="lightboxClose" type="button" aria-label="关闭">&times;</button>
+<a class="lightbox-download" id="lightboxDownload" href="#" download title="下载 PDF">&#8595;</a>
 <img id="lightboxImg" src="" alt="横版预览图">
 </div>
 <script>
@@ -155,15 +161,17 @@ header p { font-size: 14px; color: #5a6b70; }
     });
   });
   closeBtn.addEventListener('click', closeDoc);
+  document.getElementById('viewerHome').addEventListener('click', closeDoc);
   document.querySelector('header').addEventListener('click', function () { if (shell.classList.contains('viewing')) closeDoc(); });
   var m = location.hash.match(/view=(main|tech-ops|playbook)/);
   if (m && window.innerWidth >= 900) openDoc(m[1]);
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightboxImg');
   var lightboxTitle = document.getElementById('lightboxTitle');
-  function openLightbox(src, label) {
+  function openLightbox(src, label, pdf) {
     lightboxImg.src = src;
     lightboxTitle.textContent = label;
+    document.getElementById('lightboxDownload').href = pdf;
     lightbox.classList.add('open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -177,7 +185,7 @@ header p { font-size: 14px; color: #5a6b70; }
   document.querySelectorAll('[data-preview]').forEach(function (a) {
     a.addEventListener('click', function (ev) {
       ev.preventDefault();
-      openLightbox(a.getAttribute('href'), a.getAttribute('data-preview'));
+      openLightbox(a.getAttribute('href'), a.getAttribute('data-preview'), a.getAttribute('data-pdf'));
     });
   });
   document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
