@@ -7,10 +7,13 @@
 body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #f4f7f9; color: #1e2a32; }
 .shell { min-height: 100vh; }
 .list { max-width: 960px; margin: 0 auto; padding: 30px 20px 36px; }
-header { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
-header h1 { font-size: 39px; letter-spacing: 2px; }
+header { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.brand-badge { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #176b5b; color: #fff; font-size: 22px; flex: none; box-shadow: 0 4px 12px rgba(23, 107, 91, .35); }
+header h1 { font-size: 39px; letter-spacing: .5px; }
 header p { font-size: 14px; color: #5a6b70; }
-.item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease; }
+.item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease, transform .3s ease, box-shadow .3s ease; }
+@keyframes card-float { 0%, 100% { transform: translateY(-4px); } 50% { transform: translateY(-8px); } }
+.item:hover { animation: card-float 2.4s ease-in-out infinite; box-shadow: 0 14px 30px rgba(23, 107, 91, .18); border-color: var(--accent); }
 .item[data-doc="main"] { --accent: #176b5b; }
 .item[data-doc="playbook"] { --accent: #C97B3F; }
 .item[data-doc="main"] .chip { background: #d4e8dc; color: #176b5b; }
@@ -65,7 +68,7 @@ header p { font-size: 14px; color: #5a6b70; }
 </head><body>
 <div class="shell" id="shell">
 <div class="list">
-<header><h1>Resume &amp; Manual</h1></header>
+<header><span class="brand-badge">&#10022;</span><h1>Resume &amp; Manual</h1></header>
 <div class="item" data-doc="tech-ops">
 <div class="item-main">
 <span class="chip">通用版</span>
