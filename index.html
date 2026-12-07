@@ -10,8 +10,8 @@ body { font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-s
 header { display: flex; align-items: baseline; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
 header h1 { font-size: 26px; letter-spacing: 2px; }
 header p { font-size: 14px; color: #5a6b70; }
-.item { --accent: #0284C7; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease; }
-.item[data-doc="main"], .item[data-doc="general"] { --accent: #176b5b; }
+.item { --accent: #176b5b; background: #fff; border: 1px solid #dde1e3; border-radius: 10px; padding: 18px 22px; display: flex; align-items: center; gap: 24px; margin-bottom: 14px; transition: border-color .2s, filter .3s ease, opacity .3s ease; }
+.item[data-doc="main"] { --accent: #176b5b; }
 .item[data-doc="playbook"] { --accent: #C97B3F; }
 .item.active { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .item-main { flex: 1; min-width: 0; }
@@ -71,21 +71,12 @@ header p { font-size: 14px; color: #5a6b70; }
 </div>
 <div class="item" data-doc="tech-ops">
 <div class="item-main">
-<span class="chip">定向版</span>
-<h2>科技行业定向版</h2>
+<span class="chip">通用版</span>
+<h2>中文简历 · 通用版</h2>
 <p class="tags">客户项目管理 · 客户维护 · 项目统筹</p>
 <p class="desc">科技、半导体、AI 行业客户项目管理方向。</p>
 </div>
 <div class="item-actions"><a class="primary" href="./tech-ops/" data-view="tech-ops">查看在线版</a><a class="ghost" href="./tech-ops/resume-tech-ops.pdf">下载 PDF</a><a class="ghost" href="./tech-ops/resume-tech-ops-preview.png" target="_blank" rel="noopener">横版预览图</a></div>
-</div>
-<div class="item" data-doc="general">
-<div class="item-main">
-<span class="chip">修改版</span>
-<h2>中文简历 · 修改版</h2>
-<p class="tags">业务拓展 · 客户维护 · 项目统筹</p>
-<p class="desc">A4 两页，带证件照。</p>
-</div>
-<div class="item-actions"><a class="primary" href="./general/" data-view="general">查看在线版</a><a class="ghost" href="./general/resume-general.pdf">下载 PDF</a><a class="ghost" href="./general/resume-general-preview.png" target="_blank" rel="noopener">横版预览图</a></div>
 </div>
 <div class="item" data-doc="playbook">
 <div class="item-main">
@@ -111,8 +102,7 @@ header p { font-size: 14px; color: #5a6b70; }
 (function () {
   var docs = {
     main: { url: './main/', title: '中文简历 · 主投版', pdf: './main/resume-main.pdf', accent: '#176b5b' },
-    general: { url: './general/', title: '中文简历 · 修改版', pdf: './general/resume-general.pdf', accent: '#176b5b' },
-    'tech-ops': { url: './tech-ops/', title: '科技行业定向版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#0284C7' },
+    'tech-ops': { url: './tech-ops/', title: '中文简历 · 通用版', pdf: './tech-ops/resume-tech-ops.pdf', accent: '#176b5b' },
     playbook: { url: './playbook/', title: 'Creator Partnerships 求职作战手册', pdf: './playbook/creator-partnerships-playbook.pdf', accent: '#C97B3F' }
   };
   var shell = document.getElementById('shell');
@@ -152,7 +142,7 @@ header p { font-size: 14px; color: #5a6b70; }
     });
   });
   closeBtn.addEventListener('click', closeDoc);
-  var m = location.hash.match(/view=(main|general|tech-ops|playbook)/);
+  var m = location.hash.match(/view=(main|tech-ops|playbook)/);
   if (m && window.innerWidth >= 900) openDoc(m[1]);
 })();
 </script>
